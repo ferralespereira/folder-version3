@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javier Ferrales Pereira, B.S. | Full-Stack Web Developer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background */
+            color: #f3f4f6; /* Light text */
+        }
+        .section-padding {
+            padding: 4rem 1rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3b82f6',
+                        'dark-bg': '#1f2937',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-primary-blue hover:text-blue-400 transition duration-300">Javier F. Pereira</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="text-gray-300 hover:text-primary-blue transition duration-300">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-primary-blue transition duration-300">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-primary-blue transition duration-300">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-primary-blue transition duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-blue">
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <a href="#about" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
+            <a href="#skills" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Skills</a>
+            <a href="#projects" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Projects</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section-padding min-h-screen flex items-center justify-center">
+        <div class="text-center">
+            <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 leading-tight">
+                Hello, I'm <span class="text-primary-blue">Javier Ferrales Pereira</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-400 mb-8 max-w-4xl mx-auto">
+                **Full-Stack Web Developer** and **Cloud Certificate Practitioner** with a focus on scalable architecture and enterprise solutions.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#projects" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-primary-blue rounded-lg shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105">
+                    View My Projects
+                </a>
+                <a href="#contact" class="inline-block px-8 py-3 text-lg font-semibold text-primary-blue border border-primary-blue rounded-lg shadow-lg hover:bg-primary-blue hover:text-white transition duration-300 transform hover:scale-105">
+                    Get In Touch
+                </a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-dark-bg">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary-blue pb-2 inline-block mx-auto">About Javier Ferrales Pereira</h2>
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+            <div class="md:col-span-1 flex flex-col items-center p-6 bg-gray-800 rounded-xl shadow-lg">
+                <!-- Simple SVG Avatar -->
+                <svg class="w-32 h-32 rounded-full border-4 border-primary-blue p-1 mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#1f2937"/>
+                    <path d="M50 45C58.2843 45 65 38.2843 65 30C65 21.7157 58.2843 15 50 15C41.7157 15 35 21.7157 35 30C35 38.2843 41.7157 45 50 45Z" fill="#9CA3AF"/>
+                    <path d="M50 55C37.8385 55 27.5 65.0746 27.5 77.5H72.5C72.5 65.0746 62.1615 55 50 55Z" fill="#9CA3AF"/>
+                </svg>
+                <p class="text-lg font-semibold text-white mb-2">Miami, FL</p>
+                <a href="https://javierfolder.com" target="_blank" class="text-primary-blue hover:text-blue-400 text-sm">javierfolder.com</a>
+                <p class="text-gray-400 text-sm mt-1">B.S. Mathematics and Computer Science</p>
+
+                <h3 class="text-xl font-bold mt-6 mb-3 border-b border-gray-600 pb-1 w-full text-center">Employment</h3>
+                <ul class="text-sm space-y-2 text-left w-full">
+                    <li><strong class="text -primary-blue">Dec 2023 - Present:</strong> Web Developer at Del Toro Insurance Company, Miami, FL.</li>
+                    <li><strong class="text-primary-blue">Feb 2017 – Dec 2023:</strong> Web Developer, IT support at Tropic Oil co. Miami, FL.</li>
+                    <li><strong class="text-primary-blue">2004 – 2016:</strong> Web Developer and Programming Logic Teacher, Universidad de Oriente, Cuba.</li>
+                </ul>
+            </div>
+            <div class="md:col-span-2 text-lg">
+                <h3 class="text-2xl font-bold mb-4 text-primary-blue">Summary & Expertise</h3>
+                <p class="mb-4">
+                    I am a focused professional with around **15 years of experience** in developing robust web architecture, content, and platforms across both **Backend and Frontend**. My expertise spans multiple languages including **PHP, Python, JavaScript, TypeScript, and HTML**.
+                </p>
+                <p class="mb-4">
+                    I specialize in building scalable applications using modern **MVC architecture frameworks** like Laravel, Symfony, Angular, Node.js, and Django. I have significant experience with both **MongoDB** and relational databases such as **MySQL** and MariaDB, ensuring effective data creation and manipulation using SQL.
+                </p>
+                <p class="mb-4">
+                    Furthermore, I possess a **Cloud Certificate Practitioner** status and over 10 years of experience with Linux OS. I am proficient in implementing essential **AWS services** (Route53, EC2, EBS, Load Balancer, Cloudfront, RDS) and utilize Git/GitHub for version control. I am driven to push every project to its highest level of performance and availability.
+                </p>
+                <p class="text-sm font-semibold text-gray-300 mt-6 border-t border-gray-700 pt-3">
+                    Education: Bachelor of degree in Mathematics and Computer Science (Universidad de Oriente, Cuba, 2006).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary-blue pb-2 inline-block mx-auto">Tech Stack & Computer Skills</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+
+            <!-- Languages -->
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-yellow-400" aria-label="PHP Icon">&#x1F4BB;</span>
+                <p class="text-xl font-semibold">PHP & Python</p>
+                <p class="text-sm text-gray-400">Laravel, Django, Flask</p>
+            </div>
+             <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-blue-500" aria-label="TypeScript Icon">&#x1F5AE;</span>
+                <p class="text-xl font-semibold">TypeScript/JavaScript</p>
+                <p class="text-sm text-gray-400">Angular, Node.js, jQuery</p>
+            </div>
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-cyan-400" aria-label="C# Icon">&#x1F4BE;</span>
+                <p class="text-xl font-semibold">C# & ASP.net</p>
+                <p class="text-sm text-gray-400">Full-Stack Windows</p>
+            </div>
+             <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-green-400" aria-label="SQL Icon">&#x1F4C0;</span>
+                <p class="text-xl font-semibold">SQL & Databases</p>
+                <p class="text-sm text-gray-400">MySQL, MongoDb, MariaDB</p>
+            </div>
+           
+            <!-- Cloud / DevOps -->
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-orange-400" aria-label="AWS Icon">&#x1F30E;</span>
+                <p class="text-xl font-semibold">AWS Services</p>
+                <p class="text-sm text-gray-400">EC2, Route53, CloudFront</p>
+            </div>
+             <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-gray-300" aria-label="Linux Icon">&#x1F43E;</span>
+                <p class="text-xl font-semibold">Linux OS</p>
+                <p class="text-sm text-gray-400">System Administration, Docker</p>
+            </div>
+
+            <!-- Frontend/Tools -->
+             <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-purple-400" aria-label="Angular Icon">&#x269B;&#xFE0F;</span>
+                <p class="text-xl font-semibold">Angular & Frontend</p>
+                <p class="text-sm text-gray-400">Responsive Design</p>
+            </div>
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-pink-400" aria-label="Git Icon">&#x1F4E6;</span>
+                <p class="text-xl font-semibold">Git / Version Control</p>
+                <p class="text-sm text-gray-400">GitHub Mastery</p>
+            </div>
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-red-400" aria-label="CMS Icon">&#x1F4DC;</span>
+                <p class="text-xl font-semibold">CMS & E-commerce</p>
+                <p class="text-sm text-gray-400">WordPress, Aimeos</p>
+            </div>
+            <div class="bg-dark-bg p-6 rounded-xl shadow-xl hover:shadow-primary-blue/30 transition duration-300 transform hover:-translate-y-1 text-center">
+                <span class="text-5xl mb-3 block text-indigo-400" aria-label="SEO Icon">&#x1F4CA;</span>
+                <p class="text-xl font-semibold">SEO & Analytics</p>
+                <p class="text-sm text-gray-400">SEM, Google Analytics</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-dark-bg">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary-blue pb-2 inline-block mx-auto">Featured Projects & Work Examples</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Project Card 1: Del Toro Insurance Website -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/1e40af/ffffff?text=DelToro+Insurance" alt="Del Toro Insurance Website Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Del Toro Insurance Website</h3>
+                    <p class="text-gray-400 mb-4">Business website dedicated to promoting and disseminating multiple insurance services, currently featuring over 200 pages and growing.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">WordPress</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">PHP</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Deployment/Hosting</span>
+                    </div>
+                    <a href="https://www.deltoroinsurance.com/" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        Visit Website
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project Card 2: Laravel Internal App -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/065f46/ffffff?text=Laravel+App+Mockup" alt="Internal Laravel Application Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Internal Automation Web App</h3>
+                    <p class="text-gray-400 mb-4">A private web application built with the Laravel Framework to support and automate several company processes, improving internal efficiency.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Laravel (PHP)</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">MVC Architecture</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Automation</span>
+                    </div>
+                    <a href="https://ims.deltoroinsurance.com/" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        View Sample Login
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project Card 3: Angular/Node.js Forum -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/9d174d/ffffff?text=Dev+Forum" alt="Development Forum Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Angular/Node.js Dev Forum</h3>
+                    <p class="text-gray-400 mb-4">A web forum to share code and knowledge, implemented with separate Frontend and Backend technologies to demonstrate full-stack integration.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Angular (Frontend)</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Node.js (Backend)</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">MongoDB</span>
+                    </div>
+                    <a href="https://foro.javierfolder.com" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        Visit Forum
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Javierfolder Personal Showcase -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/374151/ffffff?text=JavierFolder" alt="JavierFolder Website Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Javierfolder.com Portfolio</h3>
+                    <p class="text-gray-400 mb-4">Personal web folder to showcase projects, encourage knowledge exchange, and provide deep dives into various web technologies.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Multiple Tech Stacks</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Code Sharing</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Chat/Contact</span>
+                    </div>
+                    <a href="https://javierfolder.com" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        Visit Portfolio
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Flask Chat Example -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/4c0519/ffffff?text=Flask+Chat" alt="Flask Chat App Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Flask Real-Time Chat</h3>
+                    <p class="text-gray-400 mb-4">A lightweight Python web framework implementation demonstrating real-time communication using the Socket.IO library for instant messaging.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Python (Flask)</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Socket.IO</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Real-Time</span>
+                    </div>
+                    <a href="https://chat.javierfolder.com" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        View Demo
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Laravel E-Commerce Example -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl hover:shadow-primary-blue/50 transition duration-300 transform hover:scale-[1.02]">
+                <img src="https://placehold.co/600x400/7c2d12/ffffff?text=Aimeos+Shop" alt="Aimeos E-commerce Screenshot" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-2 text-primary-blue">Laravel E-Commerce Shop</h3>
+                    <p class="text-gray-400 mb-4">An example of a full web store created using the open-source Laravel PHP framework, integrated seamlessly with the Aimeos eCommerce package.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Laravel (PHP)</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">Aimeos</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full">E-Commerce</span>
+                    </div>
+                    <a href="https://shop.javierfolder.com" target="_blank" class="text-primary-blue hover:text-blue-400 font-semibold transition duration-300 flex items-center">
+                        View Demo
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center mt-12 text-gray-500 text-sm">
+             * Note: Other projects, primarily internal company web applications, are hosted on-premises and do not appear here.
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <h2 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary-blue pb-2 inline-block mx-auto">Get In Touch</h2>
+        <div class="max-w-xl mx-auto bg-dark-bg p-8 rounded-xl shadow-2xl">
+            <p class="text-center text-gray-400 mb-6">Let's discuss your next project or web solution. I'm always looking for the next challenge!</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://github.com/ferralespereira" target="_blank" class="text-primary-blue hover:text-blue-400 transition duration-300 flex items-center space-x-2">
+                    <!-- Placeholder for GitHub Icon -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.417 2.865 8.165 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.865-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.15-.11-2.484-.08-2.583.391-.268.995.127 1.258.917.361.64.975.57 1.223.436.035-.337.14-.6.287-.736-2.2-.246-4.515-1.1-4.515-4.954 0-1.091.39-1.984 1.03-2.675-.104-.268-.448-1.267.098-2.638 0 0 .84-.267 2.75 1.026.797-.22 1.643-.33 2.518-.33.874 0 1.72.11 2.518.33 1.908-1.293 2.748-1.026 2.748-1.026.546 1.371.202 2.37.098 2.638.64.691 1.027 1.584 1.027 2.675 0 3.868-2.315 4.708-4.526 4.949.362.313.686.923.686 1.865 0 1.34-.012 2.413-.012 2.743 0 .267.18.58.688.484C21.137 20.17 24 16.421 24 12.017 24 6.484 19.522 2 14 2h-2z" clip-rule="evenodd"/></svg>
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/javier-ferrales-5aaaa0206/" target="_blank" class="text-primary-blue hover:text-blue-400 transition duration-300 flex items-center space-x-2">
+                    <!-- Placeholder for LinkedIn Icon -->
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38-.11-2.5 2.48-2.5h.01zm-2.48 5.4l.02 14.5h4.96v-14.5h-4.98zm11.77 0c-2.49 0-3.8 1.4-4.5 2.5v-2.5h-4.96v14.5h4.98v-8.5c0-.4.01-1.63.85-2.22 2.23-1.55 3.7-1.15 4.3 0v10.72h4.96v-10.87c0-6.1-4.36-5.75-5.35-2.85z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+            
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                    <input type="text" id="name" name="name" required class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-blue focus:border-primary-blue text-white placeholder-gray-400">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-blue focus:border-primary-blue text-white placeholder-gray-400">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                    <textarea id="message" name="message" rows="4" required class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-primary-blue focus:border-primary-blue text-white placeholder-gray-400"></textarea>
+                </div>
+                <button type="submit" class="w-full px-4 py-3 text-lg font-semibold text-white bg-primary-blue rounded-lg hover:bg-blue-600 transition duration-300 transform hover:scale-[1.01]">
+                    Send Message
+                </button>
+                <div id="contact-message" class="text-center mt-4 text-green-400 hidden"></div>
+            </form>
+            <div class="text-center mt-6 text-sm">
+                <p class="text-gray-400">**Direct Contact**</p>
+                <p class="text-white">Email: <a href="mailto:ferralespereira@gmail.com" class="text-primary-blue hover:underline">ferralespereira@gmail.com</a></p>
+                <p class="text-white">Phone: +1 (786) 908 - 7304</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2025 Javier Ferrales Pereira. Built with Passion & Tailwind CSS.</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="https://github.com/ferralespereira" target="_blank" class="hover:text-primary-blue transition duration-300">GitHub</a>
+                <a href="https://www.linkedin.com/in/javier-ferrales-5aaaa0206/" target="_blank" class="hover:text-primary-blue transition duration-300">LinkedIn</a>
+                <a href="https://javierfolder.com" target="_blank" class="hover:text-primary-blue transition duration-300">javierfolder.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Form Handling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const contactForm = document.getElementById('contact-form');
+            const contactMessage = document.getElementById('contact-message');
+
+            // Toggle mobile navigation menu
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Mock form submission
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Show success message (instead of alert)
+                contactMessage.textContent = 'Thank you for your message! Javier will get back to you soon.';
+                contactMessage.classList.remove('hidden');
+                
+                // Reset form and hide message after 4 seconds
+                setTimeout(() => {
+                    contactForm.reset();
+                    contactMessage.classList.add('hidden');
+                }, 4000);
+            });
+        });
+    </script>
+</body>
+</html>
