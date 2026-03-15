@@ -72,12 +72,14 @@
             <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 leading-tight">
                 Hello, I'm <span class="text-primary-blue">Javier Ferrales</span>
             </h1>
-            <p class="text-2xl sm:text-3xl text-gray-300 mb-10 max-w-4xl mx-auto">
+            <div class="text-gray-300 mb-10 max-w-4xl mx-auto">
                 <img src="AI-Practitioner.webp" alt="Javier Ferrales" class="w-100 h-40 rounded-1 mx-auto mb-6">
-                <li class="list-disc list-inside text-2xl sm:text-3xl">Full-Stack Web Developer</li>
-                <li class="list-disc list-inside text-2xl sm:text-3xl mt-3">Cloud Certificate Practitioner</li>
+                <ul class="text-2xl sm:text-3xl list-disc list-inside space-y-3">
+                    <li>Full-Stack Web Developer</li>
+                    <li>Cloud Certificate Practitioner</li>
+                </ul>
                 <p class="mb-10 text-xl sm:text-2xl mt-3">With a focus on scalable architecture and enterprise solutions.</p>
-            </p>
+            </div>
             <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
                 <a href="#projects" class="inline-block px-8 py-3 text-lg font-semibold text-white bg-primary-blue rounded-lg shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105">
                     View My Projects
@@ -391,18 +393,16 @@
         <h2 class="text-4xl font-bold text-center mb-12 border-b-2 border-primary-blue pb-2 inline-block mx-auto">Get In Touch</h2>
         <div class="max-w-xl mx-auto bg-dark-bg p-8 rounded-xl shadow-2xl">
             <p class="text-center text-gray-400 mb-6">Let's discuss your next project or web solution. I'm always looking for the next challenge!</p>
-            <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://github.com/ferralespereira" target="_blank" class="text-white hover:text-primary-blue transition duration-300 flex items-center space-x-2"></a>
-                    <!-- GitHub Icon in white -->
-                   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
-                    &nbsp;GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/javier-ferrales-5aaaa0206/" target="_blank" class="text-white hover:text-primary-blue transition duration-300 flex items-center space-x-2"></a>
-                    <!-- LinkedIn Icon in white -->
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
-                    &nbsp;LinkedIn
-                </a>
-            </div>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="https://github.com/ferralespereira" target="_blank" class="text-white hover:text-primary-blue transition duration-300 flex items-center space-x-2">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/javier-ferrales-5aaaa0206/" target="_blank" class="text-white hover:text-primary-blue transition duration-300 flex items-center space-x-2">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
             
             <form id="contact-form-1" action="https://formspree.io/f/myznwqyp" method="POST" class="space-y-4">
                 <div>
