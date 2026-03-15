@@ -455,28 +455,12 @@
         document.addEventListener('DOMContentLoaded', () => {
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
-            const contactForm = document.getElementById('contact-form');
-            const contactMessage = document.getElementById('contact-message');
 
             // Toggle mobile navigation menu
             mobileMenuButton.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
 
-            // Mock form submission
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                // Show success message (instead of alert)
-                contactMessage.textContent = 'Thank you for your message! Javier will get back to you soon.';
-                contactMessage.classList.remove('hidden');
-                
-                // Reset form and hide message after 4 seconds
-                setTimeout(() => {
-                    contactForm.reset();
-                    contactMessage.classList.add('hidden');
-                }, 4000);
-            });
         });
     </script>
 </body>
