@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Catalog | Javier Ferrales</title>
+    <meta name="description" content="Full catalog of web projects built by Javier Ferrales – Full-Stack Web Developer.">
+    <link rel="icon" href="wp_ico.svg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #f3f4f6;
+        }
+        .section-padding {
+            padding: 4rem 1rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .filter-btn.active {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+        .project-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+        }
+        .project-card.hidden-card {
+            display: none;
+        }
+        /* Framework icon map uses data-uri fallback text badges */
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3b82f6',
+                        'dark-bg': '#1f2937',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <img src="wp_ico.svg" alt="Website Icon" class="w-8 h-8 mr-3 rounded-full shadow-lg" />
+                <span class="text-xl font-bold text-primary-blue hover:text-blue-400 transition duration-300">Javier F.</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html#about"      class="text-gray-300 hover:text-primary-blue transition duration-300">About</a>
+                <a href="index.html#skills"     class="text-gray-300 hover:text-primary-blue transition duration-300">Skills</a>
+                <a href="index.html#frameworks" class="text-gray-300 hover:text-primary-blue transition duration-300">Frameworks</a>
+                <a href="index.html#projects"   class="text-gray-300 hover:text-primary-blue transition duration-300">Projects</a>
+                <a href="catalog.html"          class="text-primary-blue font-semibold border-b border-primary-blue">Catalog</a>
+                <a href="index.html#contact"    class="text-gray-300 hover:text-primary-blue transition duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-blue">
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+            <a href="index.html#about"      class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">About</a>
+            <a href="index.html#skills"     class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Skills</a>
+            <a href="index.html#frameworks" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Frameworks</a>
+            <a href="index.html#projects"   class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Projects</a>
+            <a href="catalog.html"          class="block py-2 px-4 text-sm text-primary-blue font-semibold hover:bg-gray-700">Catalog</a>
+            <a href="index.html#contact"    class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-700">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gray-900 border-b border-gray-800 py-14 px-4 text-center">
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-3">
+            Project <span class="text-primary-blue">Catalog</span>
+        </h1>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto">
+            A full directory of web projects — live demos, tech stacks, and source code.
+        </p>
+        <!-- Stats bar -->
+        <div id="stats-bar" class="flex justify-center gap-8 mt-8 text-sm text-gray-400"></div>
+    </section>
+
+    <!-- Filters & Search -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+        <!-- Search -->
+        <div class="mb-5">
+            <input id="search-input" type="search" placeholder="Search projects..."
+                class="w-full sm:w-80 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-blue" />
+        </div>
+        <!-- Filter buttons -->
+        <div class="flex flex-wrap gap-2" id="filter-container">
+            <button class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-gray-700 text-gray-300 hover:bg-primary-blue hover:text-white transition duration-200"
+                data-filter="all">All</button>
+        </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <main class="section-padding pt-6">
+        <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Cards injected by JS -->
+        </div>
+        <p id="no-results" class="hidden text-center text-gray-500 mt-16 text-lg">No projects match your filter.</p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <p>&copy; 2026 Javier Ferrales.</p>
+            <div class="flex justify-center space-x-4 mt-3">
+                <a href="https://github.com/ferralespereira" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-primary-blue transition duration-300 flex items-center">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/javier-ferrales-5aaaa0206/" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-primary-blue transition duration-300 flex items-center">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
+                    LinkedIn
+                </a>
+                <a href="https://javierfolder.com" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-primary-blue transition duration-300 flex items-center">
+                    <img src="wp_ico.svg" alt="javierfolder.com" class="w-6 h-6 mr-1 bg-white rounded-full p-1" />
+                    javierfolder.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── Icon map ──────────────────────────────────────────────────────────
+        const frameworkIcons = {
+            'Laravel':    'https://laravel.com/img/logomark.min.svg',
+            'Django':     'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg',
+            'Flask':      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
+            'Angular':    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg',
+            'Node.js':    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+            'React':      'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+            'Symfony':    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg',
+            'Wordpress':  'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg',
+            'Yii3':       'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/yii/yii-original.svg',
+            'HTML/CSS/JS':'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+        };
+
+        const langColors = {
+            'PHP':        'bg-indigo-900 text-indigo-200',
+            'Python':     'bg-yellow-900 text-yellow-200',
+            'JavaScript': 'bg-amber-900 text-amber-200',
+            'TypeScript': 'bg-blue-900 text-blue-200',
+        };
+
+        // ── Helpers ───────────────────────────────────────────────────────────
+        function iconFor(fw) {
+            const src = frameworkIcons[fw];
+            if (src) {
+                const needsBg = ['Django','Flask','Symfony','Wordpress','Laravel'].includes(fw);
+                return `<img src="${src}" alt="${fw}" class="w-8 h-8 ${needsBg ? 'bg-white p-1 rounded' : ''}" />`;
+            }
+            return `<span class="w-8 h-8 flex items-center justify-center text-xs font-bold bg-gray-600 rounded text-white">${fw.slice(0,2)}</span>`;
+        }
+
+        function badgeFor(tag, pool) {
+            const cls = pool[tag] || 'bg-gray-700 text-gray-300';
+            return `<span class="text-xs px-2 py-0.5 rounded-full ${cls}">${tag}</span>`;
+        }
+
+        // ── Build a card ──────────────────────────────────────────────────────
+        function buildCard(p) {
+            const frameworks = p.frameworks || [];
+            const languages  = p.lenguajes  || [];
+
+            const iconHtml = frameworks.map(fw => iconFor(fw)).join(' ');
+            const fwBadges = frameworks.map(fw =>
+                `<span class="text-xs px-2 py-0.5 rounded-full bg-blue-900 text-blue-200">${fw}</span>`
+            ).join('');
+            const langBadges = languages.map(l => badgeFor(l, langColors)).join('');
+
+            const visitBtn = p.url
+                ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-1 text-sm text-primary-blue hover:text-blue-300 font-medium transition duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4
+                                   M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                        Live Demo
+                   </a>`
+                : '';
+
+            const githubBtn = p.github
+                ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer"
+                        class="flex items-center gap-1 text-sm text-gray-400 hover:text-white transition duration-200">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                             alt="GitHub" class="w-4 h-4 bg-white rounded-full p-0.5" />
+                        Source
+                   </a>`
+                : '';
+
+            // data attributes used for filtering
+            const dataFrameworks = frameworks.map(f => f.toLowerCase()).join(',');
+            const dataLangs      = languages.map(l => l.toLowerCase()).join(',');
+
+            return `
+            <div class="project-card bg-gray-800 rounded-xl shadow-xl hover:shadow-primary-blue/40
+                        hover:-translate-y-1 flex flex-col"
+                 data-frameworks="${dataFrameworks}" data-langs="${dataLangs}"
+                 data-name="${p.name.toLowerCase()}">
+
+                <!-- Card header with icon(s) -->
+                <div class="flex items-center gap-3 p-4 border-b border-gray-700">
+                    <div class="flex gap-2">${iconHtml}</div>
+                    <h3 class="text-base font-bold text-white leading-tight">${p.name}</h3>
+                </div>
+
+                <!-- Badges -->
+                <div class="flex flex-wrap gap-1.5 px-4 pt-3">
+                    ${fwBadges}
+                    ${langBadges}
+                </div>
+
+                <!-- URL pill -->
+                <p class="px-4 pt-3 text-xs text-gray-500 truncate">${p.url || ''}</p>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4 p-4 mt-auto">
+                    ${visitBtn}
+                    ${githubBtn}
+                </div>
+            </div>`;
+        }
+
+        // ── Filter logic ──────────────────────────────────────────────────────
+        let allProjects = [];
+        let activeFilter = 'all';
+
+        function applyFilters() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.project-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const matchFilter =
+                    activeFilter === 'all' ||
+                    card.dataset.frameworks.includes(activeFilter) ||
+                    card.dataset.langs.includes(activeFilter);
+
+                const matchSearch =
+                    !query ||
+                    card.dataset.name.includes(query) ||
+                    card.dataset.frameworks.includes(query) ||
+                    card.dataset.langs.includes(query);
+
+                const show = matchFilter && matchSearch;
+                card.classList.toggle('hidden-card', !show);
+                if (show) visible++;
+            });
+
+            document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+        }
+
+        // ── Init ───────────────────────────────────────────────────────────────
+        fetch('projects.json')
+            .then(r => r.json())
+            .then(projects => {
+                allProjects = projects;
+
+                // Render cards
+                const grid = document.getElementById('catalog-grid');
+                grid.innerHTML = projects.map(buildCard).join('');
+
+                // Stats bar
+                const totalGithub = projects.filter(p => p.github).length;
+                const uniqueFw = [...new Set(projects.flatMap(p => p.frameworks || []))].length;
+                document.getElementById('stats-bar').innerHTML = `
+                    <span><strong class="text-white">${projects.length}</strong> projects</span>
+                    <span><strong class="text-white">${uniqueFw}</strong> frameworks</span>
+                    <span><strong class="text-white">${totalGithub}</strong> open-source</span>`;
+
+                // Build filter buttons from unique frameworks + languages
+                const allFw   = [...new Set(projects.flatMap(p => p.frameworks || []))].sort();
+                const allLang = [...new Set(projects.flatMap(p => p.lenguajes  || []))].sort();
+                const container = document.getElementById('filter-container');
+
+                allFw.forEach(fw => {
+                    const btn = document.createElement('button');
+                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-gray-700 text-gray-300 hover:bg-primary-blue hover:text-white transition duration-200';
+                    btn.dataset.filter = fw.toLowerCase();
+                    btn.textContent = fw;
+                    container.appendChild(btn);
+                });
+
+                // Separator
+                const sep = document.createElement('span');
+                sep.className = 'self-center text-gray-600 text-xs mx-1';
+                sep.textContent = '|';
+                container.appendChild(sep);
+
+                allLang.forEach(l => {
+                    const btn = document.createElement('button');
+                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-gray-700 text-gray-300 hover:bg-primary-blue hover:text-white transition duration-200';
+                    btn.dataset.filter = l.toLowerCase();
+                    btn.textContent = l;
+                    container.appendChild(btn);
+                });
+
+                // Filter button clicks
+                container.addEventListener('click', e => {
+                    const btn = e.target.closest('.filter-btn');
+                    if (!btn) return;
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeFilter = btn.dataset.filter;
+                    applyFilters();
+                });
+
+                // Search input
+                document.getElementById('search-input').addEventListener('input', applyFilters);
+            })
+            .catch(() => {
+                document.getElementById('catalog-grid').innerHTML =
+                    '<p class="col-span-full text-center text-red-400">Failed to load projects.json.</p>';
+            });
+
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn  = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => {
+                const open = menu.classList.toggle('hidden') === false;
+                btn.setAttribute('aria-expanded', open);
+            });
+        });
+    </script>
+</body>
+</html>

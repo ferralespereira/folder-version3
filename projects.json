@@ -1,0 +1,108 @@
+[
+    {
+        "name": "Django Project",
+        "frameworks": ["Django"],
+        "url": "https://django.javierfolder.com",
+        "lenguajes": ["Python"],
+        "github": "https://github.com/ferralespereira/my_django_project"
+    },
+    {
+        "name": "MyShop",
+        "frameworks": ["Yii3"],
+        "url": "http://myshop.javierfolder.com",
+        "lenguajes": ["PHP"],
+        "github": "https://github.com/ferralespereira/my_shop_dashboard"
+    },
+    {
+        "name": "Yii3 Project",
+        "frameworks": ["Yii3"],
+        "url": "http://yii.javierfolder.com",
+        "lenguajes": ["PHP"],
+        "github": "https://github.com/ferralespereira/yii3_project"
+    },
+    {
+        "name": "Pci Dashboard",
+        "frameworks": ["React"],
+        "url": "http://pci.javierfolder.com",
+        "lenguajes": ["JavaScript"],
+        "github": "https://github.com/ferralespereira/pci_assessment"
+    },
+    {
+        "name": "VentureTeach Solutions",
+        "frameworks": ["Wordpress"],
+        "url": "http://test.javierfolder.com",
+        "lenguajes": ["PHP"],
+        "github": "https://github.com/ferralespereira/cc_theme_2"
+
+    },
+    {
+        "name": "IT Servicios",
+        "frameworks": ["HTML/CSS/JS"],
+        "url": "http://it.javierfolder.com"
+    },
+    {
+        "name": "Beauty Wordpress",
+        "frameworks": ["Wordpress"],
+        "url": "http://beauty.javierfolder.com",
+        "lenguajes": ["PHP"]
+    },
+    {
+        "name": "Laravel Shop",
+        "frameworks": ["Laravel"],
+        "url": "http://shop.javierfolder.com",
+        "lenguajes": ["PHP"],
+        "github": "https://github.com/ferralespereira/dti_shop"
+    },
+    {
+        "name": "Cabinets Wordpress",
+        "frameworks": ["Wordpress"],
+        "url": "http://cabinets.javierfolder.com"
+    },
+    {
+        "name": "Taxes Wordpress",
+        "frameworks": ["Wordpress"],
+        "url": "http://taxes.javierfolder.com"
+    },
+    {
+        "name": "Travel Wordpress",
+        "frameworks": ["Wordpress"],
+        "url": "http://travel.javierfolder.com",
+        "lenguajes": ["PHP"]
+    },
+    {
+        "name": "Chat Flask",
+        "frameworks": ["Flask"],
+        "url": "http://chat.javierfolder.com",
+        "lenguajes": ["Python"],
+        "github": "https://github.com/ferralespereira/chat-flask-v2"
+    },
+    {
+        "name": "Folder",
+        "frameworks": ["Wordpress"],
+        "url": "http://folder.javierfolder.com",
+        "lenguajes": ["PHP"]
+    },
+    {
+        "name": "Fuel Control",
+        "frameworks": ["Laravel"],
+        "url": "http://fuelcontrol.javierfolder.com",
+        "lenguajes": ["PHP", "JavaScript"],
+        "github": "https://github.com/ferralespereira/fuelcontrol-v1"
+    },
+    {
+        "name": "Foro",
+        "frameworks": ["Angular", "Node.js"],
+        "url": "http://foro.javierfolder.com",
+        "lenguajes": ["JavaScript"],
+        "github": "https://github.com/ferralespereira/api-node-rest"
+    },
+    {
+        "name": "Video",
+        "frameworks": ["Angular", "Symfony"],
+        "url": "http://video.javierfolder.com",
+        "lenguajes": ["JavaScript", "PHP"],
+        "github": "https://github.com/ferralespereira/api-rest-symfony"
+    }
+]
+
+
