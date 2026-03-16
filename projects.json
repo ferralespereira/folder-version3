@@ -89,12 +89,6 @@
         "github": "https://github.com/ferralespereira/chat-flask-v2"
     },
     {
-        "name": "Folder",
-        "frameworks": ["Wordpress"],
-        "url": "http://folder.javierfolder.com",
-        "lenguajes": ["PHP"]
-    },
-    {
         "name": "Fuel Control",
         "frameworks": ["Laravel"],
         "url": "http://fuelcontrol.javierfolder.com",
