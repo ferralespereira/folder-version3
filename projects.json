@@ -1,5 +1,17 @@
 [
     {
+        "name": "Del Toro Insurance",
+        "frameworks": ["Wordpress"],
+        "url": "https://deltoroinsurance.com",
+        "lenguajes": ["PHP"]
+    },
+    {
+        "name": "IMS Del Toro Insurance",
+        "frameworks": ["Laravel"],
+        "url": "https://ims.deltoroinsurance.com",
+        "lenguajes": ["PHP"]
+    },
+    {
         "name": "Django Project",
         "frameworks": ["Django"],
         "url": "https://django.javierfolder.com",
